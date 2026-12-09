@@ -1,0 +1,472 @@
+---
+title: "Initiative for Private and Secure Collaborative AI Training<br />in Computational Pathology"
+subtitle: "CTSI Research Colloquium 2026"
+date: "2026-12-10"
+---
+
+# Overview 
+
+1. **Motivation:** Healthcare data collection and privacy
+2. **Federated Learning (FL)** as an alternative to **Centralized Learning (CL)**
+3. **Methods** and varieties of FL for decentralized machine learning
+4. **Experimental Setup:** Testing FL for segmentation of digital pathology images
+5. **Results** on performance differences between FL vs. CL
+6. **Recommendations** for future work
+
+## We Know That More Data is Usually Better^[@halevy_UnreasonableEffectivenessData_2009]
+
+:::: columns
+:::{.column width="50%"}
+![](./img/unreasonable_effectiveness_of_data.png)
+:::
+:::{.column width="50%"}
+![](./img/unreasonable_effectiveness_of_data_quote.png)
+:::
+::::
+
+## Collecting Multi-Site Data can Lead to Bias^[@howard_ImpactSitespecificDigital_2021a]
+
+:::: columns
+:::{.column width="50%"}
+![](./img/site_specific_histology_01.png)
+:::
+:::{.column width="50%"}
+![](./img/site_specific_histology_02.png)
+:::
+::::
+
+## Collecting Multi-Site Data can Lead to Bias^[@legala_quantification_2025]
+
+:::: columns
+:::{.column width="50%"}
+![](./img/site_specific_variance.png)
+
+![](./img/original_data_principal_components.png)
+:::
+:::{.column width="50%"}
+![](./img/site_specific_variance_quote.png)
+:::
+::::
+
+## Collecting Multi-Site Healthcare Data is Problematic^[@powles_GoogleDeepMindHealthcare_2017]
+
+:::: columns
+:::{.column width="50%"}
+![](./img/deepmind_nhs.png)
+:::
+:::{.column width="50%"}
+![](./img/deepmind_nhs_quote.png)
+:::
+::::
+
+## Data Privacy is Important, Often Overlooked^[@veliz_Data_2020]
+
+:::: columns
+:::{.column width="33%"}
+![](./img/data_privacy_the_individual.png)
+:::
+:::{.column width="33%"}
+![](./img/data_privacy_importance.png)
+:::
+:::{.column width="33%"}
+![](./img/data_privacy_experiences.png)
+:::
+::::
+
+## Problem Statement
+
+Training datasets require contributions from as many stakeholders as possible -- stain normalization and augmentation cannot replace true data diversity [@legala_quantification_2025]
+
+. . . 
+
+Assembling such datasets is hindered by legal, ethical, and operational barriers [@chen_privacy-preserving_2025; @alsamhi_federated_2024;@alsamhi_federated_2024; @gdpr_general_nodate; @hippa]
+
+. . .
+
+Even anonymization may not eliminate sensitive metadata, including genomic status and ethnicity [@howard_ImpactSitespecificDigital_2021a]
+
+. . . 
+
+**Can we train a robust classifier that does not require collection of data?**
+
+## Federated Learning (FL) Provides a Solution
+
+::::columns
+:::{.column width="50%"}
+<center>
+**Centralized Learning**
+
+![](./img/centralized_learning_v02.svg){fig-align="center" width="50%"}
+</center>
+:::
+:::{.column width="50%"}
+<center>
+**Federated Learning**
+
+![](./img/federated_learning_v02.svg){fig-align="center" width="50%"}
+</center>
+:::
+::::
+
+. . . 
+
+Federated Learning (FL) [@mcmahan2017communication] is decentralized alternative to centralized data collection that allows institutions to collaboratively train models without sharing raw data [@yin2021comprehensive]
+
+## Contributions: Federated Learning in Digital Pathology
+
+::::columns
+:::{.column width="50%"}
+- In FL, only _model updates_ (e.g. gradients or weights) are transferred to a coordinating server for aggregation [@ayeelyan2024federateddesign]
+- Global models are re-trained locally in **communication rounds** until convergence
+- Federated Learning:
+  - Preserves privacy 
+  - Increases real-world variation in training (resulting in robust models) [@litjens2017survey; @li2020review]
+  - Reduces transmission burden (weights are much smaller than datasets)
+- **Hypothesis: FL provides similar performance to CL while maintaining the above benefits**
+:::
+:::{.column width="50%"}
+<center>
+**Federated Learning**
+
+![](./img/federated_learning_v02.svg){fig-align="center" width="60%"}
+</center>
+:::
+::::
+
+## Previous Work: Federated Learning in Medical Imaging
+
+- **The Federated Tumor Segmentation (FeTS) 2021 challenge**: glioma segmentation in multi-institutional MRI datasets [@pati_Federated_2022;@pati_Federated_2025]
+- **Lung Cancer Histopathology Classification using FedAvg**: using Inception-v3 architecture and FedAvg aggregation on the LC25000 (histopath) dataset yields 99.867% accuracy [@hossain_Privacy_2023; @hossain_Collaborative_2024]
+- **Glomeruli Detection**: using the YOLOv3 object detection framework for glomeruli detection, along with cryptographic techniques to secure data during transmission, yields 98.79% accuracy [@bollipelly_Federated_2024]
+- **Glomeruli Segmentation**: using DeepLabV3+ for WSI segmentation of glomeruli, federated learning achieved AUC of 0.97 [@lutnick_Tool_2022]
+
+## Application: Oral Cavity Cancer (OCC) Segmentation
+
+:::: columns
+:::{.column width="50%"}
+- Oral Cavity Cancer (OCC): cancer originating in tongue, buccal mucosa, and floor of the mouth
+- Early-stage treated with surgery and adjuvant therapies; between 25-33% experience recurrence within 5 years [@brandwein-gensler_oral_2005]
+- Histological risk models can identify these early-stage, high risk cases [@brandwein-gensler_validation_2010]
+- Quantitative risk models can help standardize and quantify the diagnostic process
+- Task: automated segmentation of tumor regions to identify patterns of invasion consistent with recurrence
+- **Existing deep learning models are trained on centralized datasets [@paul_flaps_2020]; can we do as well with federated learning?**
+:::
+:::{.column width="50%"}
+<center>
+![WPOI 4](./img/OCC-01-0012-01Z-01-O01_orig.png){width="65%"}
+![WPOI 5](./img/OCC-01-0025-01Z-01-O01_orig.png){width="65%"}
+</center>
+:::
+::::
+
+# Materials and Methods
+
+## Data Sources and Annotation Protocol
+
+::::columns
+:::{.column width="50%"}
+- Four data collection sites (total 128 tiles):
+  - Mount Sinai West Hospital (MSWH, 80 images)
+  - Nebraska Methodist Health System (NMHS, 18 images)
+  - Erie County Medical Center (ECMC, 10 images)
+  - Emory University (Emory, 20 images)
+- WSIs were loaded onto workstations running the Digital Slide Archive (DSA) [@gutman_dsa_2017] software
+- Pathologists annotated tumor tissue within regions of interest
+:::
+:::{.column width="50%"}
+::::columns
+:::{.column width="33%"}
+<center>
+**MSWH**
+
+![MSWH](img/HP1.png){width="100%"}
+![MSWH](img/HP2.png){width="100%"}
+</center>
+:::
+:::{.column width="33%"}
+<center>
+**ECMC**
+
+![ECMC](img/HP3.png){width="100%"}
+![ECMC](img/HP4.png){width="100%"}
+</center>
+:::
+:::{.column width="33%"}
+<center>
+**NMHS**
+
+![NMHS](img/HP6.png){width="100%"}
+![NMHS](img/HP5.png){width="100%"}
+</center>
+:::
+::::
+:::
+::::
+
+## Data Sources and Annotation Protocol
+
+::::columns
+:::{.column width="50%"}
+<center>
+**WPOI 4**
+
+![](./img/OCC-01-0012-01Z-01-O01_orig.png){width="100%"}
+</center>
+:::
+:::{.column width="50%"}
+<center>
+**WPOI 5**
+
+![](./img/OCC-01-0025-01Z-01-O01_orig.png){width="100%"}
+</center>
+:::
+::::
+
+## Data Sources and Annotation Protocol
+
+::::columns
+:::{.column width="50%"}
+<center>
+**WPOI 4**
+
+![](./img/OCC-01-0012-01Z-01-O01_annot.png){width="100%"}
+</center>
+:::
+:::{.column width="50%"}
+<center>
+**WPOI 5**
+
+![](./img/OCC-01-0025-01Z-01-O01_annot.png){width="100%"}
+</center>
+:::
+::::
+
+## Segmentation Model Architecture and Training
+
+- Architecture: DeepLabV3 [@chen_rethinking_2017] with ResNet-34 backbone
+  - Deep residual feature extraction with atrous spatial pyramid pooling (ASPP)
+  - Effective multi-scale context learning
+  - Output: two-channel logits map, converted into class probabilities and classification
+- Loss: hybrid loss combining Binary Cross-Entropy (BCE) and Dice Loss:
+
+. . .
+
+$$\mathcal{L}_{\text{Hybrid}} = \lambda \cdot \mathcal{L}_{\text{BCE}} + (1 - \lambda) \cdot \mathcal{L}_{\text{Dice}},$$
+
+where $\lambda=0.5$ is a parameter that controls the relative contributions of BCE and Dice in the loss value
+
+- Optimizer: Standard Adam, learning rate $1 \times 10^{-4}$, weight decay $1 \times 10^{-4}$)
+
+## Experimental Groups: Local Learning
+
+::::columns
+:::{.column width="50%"}
+- Processing, training (tile extraction, resizing, augmentations) performed separately at each client
+- Local data split at _patient level_ into training (70%), validation (20%), and testing (10%) sets
+- One site (Emory) used as a global test set, leaving 3 local federated training sites
+- Training is proportional to dataset size (determined by early stopping): 
+  - ECMC: 20 epochs
+  - NMHS: 25 epochs
+  - MSWH: 50 epochs
+:::
+:::{.column width="50%"}
+<center>
+**Local Learning (LL)**
+
+![](./img/local_learning.svg){fig-align="center" width="60%"}
+</center>
+:::
+::::
+
+## Experimental Groups: Centralized Learning
+
+::::columns
+:::{.column width="50%"}
+- Traditional paradigm: data pooled at central server into a large training set
+- Training runs for 60 epochs
+- Evaluation on holdout test set (Emory)
+:::
+:::{.column width="50%"}
+<center>
+**Centralized Learning**
+
+![](./img/centralized_learning_v02.svg){fig-align="center" width="60%"}
+</center>
+:::
+::::
+
+## Experimental Groups: Federated Learning
+
+::::columns
+:::{.column width="50%"}
+- Training is based on _communication rounds_
+  - Global model is locally fine-tuned by each client (1 to 3 epochs)
+  - Client models are aggregated into a new global model which is returned to clients
+- Two aggregation strategies:
+  - **FedAvg** [@mcmahan_communication_2023] with 52 rounds
+  - **FedProx** [@li_federated_2020] with 35 rounds
+:::
+:::{.column width="50%"}
+<center>
+**Federated Learning (FL)**
+
+![](./img/federated_learning_v02.svg){fig-align="center" width="60%"}
+</center>
+:::
+::::
+
+# Results
+
+## Segmentation Results by Training Type
+
+![](img/performance_compare.png){fig-align="center"}
+
+- Highest performance achieved by CL training ($0.825\pm0.0289$)
+- Paired t-tests show **no statistically significant difference** between CL and either FedAvg ($p = 0.891$) or FedProx ($p = 0.448$)
+- **Statistically significant drop** between FL and Local models ($p < 0.001$)
+
+## Results
+
+::::columns
+:::{.column width="12%"}
+<center>
+**Original**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**Ground Truth**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**Centralized Learning**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**FedAvg**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**FedProx**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**Local: NMHS**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**Local: ECMC**
+</center>
+:::
+:::{.column width="12%"}
+<center>
+**Local: MSWH**
+</center>
+:::
+::::
+
+::::columns
+:::{.column width="12%"}
+![](./img/ori_1.png)
+![](./img/ori_2.png)
+![](./img/ori_3.png)
+:::
+:::{.column width="12%"}
+![](./img/gt_1.png)
+![](./img/gt_2.png)
+![](./img/gt_3.png)
+:::
+:::{.column width="12%"}
+![](./img/cen_1.png)
+![](./img/cen_2.png)
+![](./img/cen_3.png)
+:::
+:::{.column width="12%"}
+![](./img/fedavg_1.png)
+![](./img/fedavg_2.png)
+![](./img/fedavg_3.png)
+:::
+:::{.column width="12%"}
+![](./img/prox_1.png)
+![](./img/prox_2.png)
+![](./img/prox_3.png)
+:::
+:::{.column width="12%"}
+![](./img/NMHS_1.png)
+![](./img/NMHS_2.png)
+![](./img/NMHS_3.png)
+:::
+:::{.column width="12%"}
+![](./img/ecmc_1.png)
+![](./img/ecmc_2.png)
+![](./img/ecmc_3.png)
+:::
+:::{.column width="12%"}
+![](./img/mswh_1.png)
+![](./img/mswh_2.png)
+![](./img/mswh_3.png)
+:::
+::::
+
+# Discussion and Future Work
+
+## Discussion
+
+- While CL yielded the highest performance in our test, **there was no difference between CL and FL** in terms of Dice coefficient
+  - Due to its privacy-preserving and logistical benefits, FL should be preferred over CL if possible
+- Locally-trained models showed **poor generalization** training and inference data come from different sites, confirming conventional wisdom: more (varied) data is better
+  - Multi-site training is necessary for robustness
+  - **This does not need to violate patient privacy**
+
+## Concluding Remarks and Future Work
+
+- FL assumes local clients have the infrastructure for training deep learning models; this may not always be true
+- We did not examine advanced strategies such as differential privacy, homomorphic encryption, or secure multi-party computation
+  - Assuming proper implementation, these methods should not interfere with model performance, but will be important in production systems
+- Additionally, we plan to investigate dynamic privacy tuning and adaptive aggregation strategies to optimize the balance between privacy, performance, and scalability. 
+- OCC risk prediction involves multiple variables; it is unclear whether patient outcome prediction will suffer in federated systems 
+
+## Acknowledgments
+
+This work was supported by an institutional CTSI Grant for hardware and system deployment and by NIH NIDCR R01DE028741-05.
+
+We thank our multiple data and annotation contributors from around the world.
+
+## Thank You!
+
+::::columns
+:::{.column width="25%"}
+![Jacobs School of Medicine and Biomedical Sciences](./img/jsmbs.png)
+:::
+:::{.column width="25%"}
+![University of South Alabama](./img/usa-medical-center.png)
+:::
+:::{.column width="25%"}
+![ECMC](./img/ecmc.png)
+:::
+:::{.column width="25%"}
+![Nebraska Methodist Health System](./img/nmhs.png)
+:::
+::::
+::::columns
+:::{.column width="33%"}
+![Mount Sinai Ichan School of Medicine](./img/icahn-mt-sinai.png){width="75%"}
+:::
+:::{.column width="33%"}
+![George Washington University](./img/gwu-som.png){width="75%"}
+:::
+:::{.column width="33%"}
+![Emory](./img/emory.png){width="75%"}
+:::
+::::
+
+## References
+
+::: {#refs}
+:::
+

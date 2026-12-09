@@ -1,0 +1,83 @@
+author:
+  - name: Sonal Shukla
+    affiliations:
+      - name: University at Buffalo
+        id: a 
+        department: Pathology and Anatomical Sciences
+        city: Buffalo
+        state: NY
+  - name: Margaret Brandwein-Weber
+    affiliations:
+      - name: Ichan School of Medicine at Mount Sinai
+        id: b
+        city: New York City 
+        state: NY
+  - name: Amanda Brandwein
+    affiliations:
+      - ref: b
+  - name: Sabrina Comess
+    affiliations:
+      - ref: b
+  - name: Salmaan Sayeed
+    affiliations:
+      - ref: b
+  - name: Michelle Yoon
+    affiliations:
+      - ref: b
+  - name: Christina Wiedmer
+    affiliations:
+      - ref: b
+  - name: Isabella Moraes
+    affiliations:
+      - ref: b
+  - name: Soo Sohn
+    affiliations:
+      - ref: b
+  - name: Jawaria Rahman
+    affiliations:
+      - ref: b
+  - name: Ahmed Ayad
+    affiliations:
+      - ref: b
+  - name: Mohamed Rabie
+    affiliations:
+      - ref: b
+  - name: Shabnam Samankan
+    affiliations:
+      - name: University of South Alabama
+        id: c
+        department: Department of Pathology
+        city: Mobile
+        state: AL
+  - name: Scott Doyle
+    email: scottdoy@buffalo.edu
+    affiliations:
+      - ref: a
+bibliography: bibliography.bib
+
+project:
+  render:
+    - "*.qmd"
+
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    width: 1600
+    height: 900
+    center: true
+    template-partials:
+      - title-slide.html
+    chalkboard: false
+    embed-resources: true
+    self-contained-math: true
+    incremental: true
+    slideNumber: true
+
+title-slide-attributes:
+  data-background-color: "#005bbb"
+  data-background-image: "./img/ub_blue_background.png"
+  data-background-size: contain
+  data-background-opacity: "1.0"
+
+execute:
+  freeze: auto

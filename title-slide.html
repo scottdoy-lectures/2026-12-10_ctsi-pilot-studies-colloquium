@@ -1,0 +1,65 @@
+
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block">
+
+<h1 class="title">$title$</h1>
+$if(subtitle)$
+  <h2 class="subtitle">$subtitle$</h2>
+$endif$
+
+<hr align="left" style="width:60%" />
+<div class="columns">
+    <div class="column" style="width: 60%">
+      <div class="quarto-title-authors">
+        <div class="quarto-title-author">
+          <div class="quarto-title-author-name">
+            Sonal Shukla, Scott Doyle
+          </div>
+          <div class="quarto-title-affiliation">
+            University at Buffalo, SUNY
+          </div>
+        </div>
+      </div>
+      <br/>
+      <div class="quarto-title-authors">
+        <div class="quarto-title-author">
+          <div class="quarto-title-author-name">
+            Margaret Brandwein-Weber, Amanda Brandwein, Sabrina Comess, Salmaan Sayeed, Michelle Yoon, Christina Wiedmer, Isabella Moraes, Soo Sohn, Ahmed Ayad, Mohamed Rabie
+          </div>
+          <div class="quarto-title-affiliation">
+            Ichan School of Medicine at Mount Sinai, New York City, NY
+          </div>
+        </div>
+      </div>
+      <br/>
+      <div class="quarto-title-authors">
+        <div class="quarto-title-author">
+          <div class="quarto-title-author-name">
+            Shabnam Samankan
+          </div>
+          <div class="quarto-title-affiliation">
+            George Washington University, Department of Pathology, Washington, DC
+          </div>
+        </div>
+      </div>
+      <br/>
+      <div class="quarto-title-authors">
+        <div class="quarto-title-author">
+          <div class="quarto-title-author-name">
+            Jawaria Rahman
+          </div>
+          <div class="quarto-title-affiliation">
+            University of South Alabama, Department of Pathology, Mobile, AL
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+
+$if(by-author.email)$
+  <div class="quarto-title-author-email">
+    <a href="mailto:$by-author.email$">$by-author.email$</a>
+  </div>
+$endif$
+
+</section>

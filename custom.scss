@@ -1,0 +1,56 @@
+/*-- scss:defaults --*/
+
+// fonts
+@import 'https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900';
+
+$font-family-sans-serif: "Alegreya", "Palatino Linotype", "Book Antiqua", Palatino,
+  FreeSerif, serif !default;
+
+$presentation-font-size-root: 36px;
+$presentation-line-height: 1.0;
+
+// colors
+$link-color: #e56a54;
+
+
+// layout
+$presentation-slide-text-align: left;
+$presentation-title-slide-text-align: left;
+$presentation-block-margin: 25px;
+
+/*-- scss:rules --*/
+.reveal b,
+.reveal strong {
+  color: #e56a54;
+}
+
+.caption{
+   text-align: center;
+}
+
+figcaption{
+  text-align: center;
+}
+
+.reveal
+.quarto-title-block
+.quarto-title-authors
+.quarto-title-author
+.quarto-title-author-name {
+  font-size: 20pt;
+  color: #ffffff;
+}
+
+.reveal
+.quarto-title-block
+.quarto-title-authors
+.quarto-title-author
+.quarto-title-affiliation {
+  font-size: 14pt;
+  color: #ffffff;
+}
+
+.date {
+  font-size: 20pt;
+  color: #ffffff;
+}
