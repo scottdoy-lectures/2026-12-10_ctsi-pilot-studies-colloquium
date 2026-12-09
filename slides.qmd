@@ -4,6 +4,13 @@ subtitle: "CTSI Research Colloquium 2026"
 date: "2026-12-10"
 ---
 
+# Pilot Summary
+
+- Modern AI training often requires collecting a lot of data
+- This data can be sensitive or private, especially in medical applications
+- This pilot study demonstrated that **federated learning**, a private and secure training technique, can be used to build strong AI tools *without* collecting sensitive data
+- This finding can reduce the need for sensitive data collection and the building of data centers, thus reducing harms in the community and easing adoption of AI in medicine
+
 # Overview 
 
 1. **Motivation:** Healthcare data collection and privacy
