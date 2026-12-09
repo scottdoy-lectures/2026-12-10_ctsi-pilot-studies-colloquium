@@ -68,7 +68,7 @@ format:
     template-partials:
       - title-slide.html
     chalkboard: false
-    embed-resources: true
+    embed-resources: false
     self-contained-math: true
     incremental: true
     slideNumber: true
