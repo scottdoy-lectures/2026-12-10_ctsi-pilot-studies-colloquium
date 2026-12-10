@@ -262,7 +262,7 @@ $$\mathcal{L}_{\text{Hybrid}} = \lambda \cdot \mathcal{L}_{\text{BCE}} + (1 - \l
 
 where $\lambda=0.5$ is a parameter that controls the relative contributions of BCE and Dice in the loss value
 
-- Optimizer: Standard Adam, learning rate $1 \times 10^{-4}$, weight decay $1 \times 10^{-4}$)
+- Optimizer: Standard Adam, learning rate $1 \times 10^{-4}$, weight decay $1 \times 10^{-4}$
 
 ## Experimental Groups: Local Learning
 
