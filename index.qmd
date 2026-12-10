@@ -6,19 +6,10 @@ date: "2026-12-10"
 
 # Pilot Summary
 
-- Modern AI training often requires collecting a lot of data
-- This data can be sensitive or private, especially in medical applications
+- Modern AI training often requires collecting a **lot of data** from **many sources**
+- This data can be sensitive or private, especially in **medical applications**
 - This pilot study demonstrated that **federated learning**, a private and secure training technique, can be used to build strong AI tools *without* collecting sensitive data
 - This finding can reduce the need for sensitive data collection and the building of data centers, thus reducing harms in the community and easing adoption of AI in medicine
-
-# Overview 
-
-1. **Motivation:** Healthcare data collection and privacy
-2. **Federated Learning (FL)** as an alternative to **Centralized Learning (CL)**
-3. **Methods** and varieties of FL for decentralized machine learning
-4. **Experimental Setup:** Testing FL for segmentation of digital pathology images
-5. **Results** on performance differences between FL vs. CL
-6. **Recommendations** for future work
 
 ## We Know That More Data is Usually Better^[@halevy_UnreasonableEffectivenessData_2009]
 
